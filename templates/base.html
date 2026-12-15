@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f6fa">
+    <title>{% block title %}{{ page_title }}{% endblock %} · Город рядом</title>
+    <link rel="stylesheet" href="{% static 'css/line-awesome.css' %}">
+    <link rel="stylesheet" href="{% static 'css/city-service.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="city-app">
+    <div class="city-shell">
+        {% include "partials/sidebar.html" %}
+        <div class="city-main-wrap">
+            {% include "partials/topbar.html" %}
+            <main class="city-main" id="main-content">
+                {% block content %}{% endblock %}
+                <footer class="city-footer">
+                    <span>Город рядом</span>
+                    <span>Городская среда и обращения жителей</span>
+                </footer>
+            </main>
+        </div>
+    </div>
+    <div class="city-sidebar-scrim" data-sidebar-close></div>
+    <script src="{% static 'js/city-service.js' %}" defer></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

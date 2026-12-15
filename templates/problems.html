@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Проблемы города{% endblock %}
+{% block content %}
+<section class="city-page-heading">
+    <div><div class="city-breadcrumb">Рабочее пространство <i class="la la-angle-right"></i> Обращения</div><h1>Проблемы города</h1><p>Список обращений жителей.</p></div>
+    <a class="city-button city-button-primary" href="{% url 'problem_report' %}"><i class="la la-plus"></i> Новое обращение</a>
+</section>
+
+<section class="city-panel city-problems-panel">
+    <div class="city-list-toolbar">
+        <div><h2>Все обращения</h2><p>Список появится после подключения данных.</p></div>
+        
+        <label class="city-search"><i class="la la-search"></i><input type="search" placeholder="Поиск по обращениям" aria-label="Поиск обращений" disabled></label>
+    </div>
+    
+    <div class="city-filter-row" role="group" aria-label="Фильтр по категории">
+        <button class="city-filter is-selected" type="button" disabled>Все категории</button>
+        <button class="city-filter" type="button" disabled><i class="la la-road"></i> Дороги</button>
+        <button class="city-filter" type="button" disabled><i class="la la-trash"></i> Чистота</button>
+        <button class="city-filter" type="button" disabled><i class="la la-lightbulb-o"></i> Освещение</button>
+        <button class="city-filter" type="button" disabled><i class="la la-map-marker"></i> Тротуары</button>
+    </div>
+    <div class="city-problem-table-wrap">
+        <table class="city-problem-table">
+            <thead><tr><th>ПРОБЛЕМА</th><th>КАТЕГОРИЯ</th><th>МЕСТО</th><th>ДАТА</th><th>СТАТУС</th><th></th></tr></thead>
+            
+            <tbody></tbody>
+        </table>
+        <div class="city-empty-state"><i class="la la-file-text"></i><strong>Обращений пока нет</strong><span>Когда данные будут подключены, список появится здесь.</span></div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Детали обращения{% endblock %}
+{% block content %}
+<section class="city-page-heading city-detail-heading">
+    <div><div class="city-breadcrumb"><a href="{% url 'problem_list' %}">Проблемы города</a> <i class="la la-angle-right"></i> Детали обращения</div><h1>Детали обращения</h1><p>Подробная информация о выбранной проблеме.</p></div>
+    <a class="city-button city-button-secondary" href="{% url 'problem_list' %}"><i class="la la-angle-left"></i> К списку</a>
+</section>
+
+
+<div class="city-detail-layout">
+    <div class="city-detail-main">
+        <article class="city-panel city-detail-card">
+            <div class="city-detail-photo city-detail-photo-empty"><i class="la la-camera"></i><span>Здесь будет фотография обращения</span></div>
+            <div class="city-detail-body">
+                <div class="city-detail-meta"><span class="city-status status-empty">Статус не задан</span><span class="city-detail-number">ID: {{ problem_id }}</span></div>
+                <h2>Описание проблемы</h2><p class="city-detail-description">Описание появится после подключения данных обращения.</p>
+                <div class="city-detail-info"><span class="city-info-icon"><i class="la la-map-marker"></i></span><span><small>МЕСТО</small><strong>Не указано</strong><em>Адрес будет загружен из данных обращения.</em></span></div>
+            </div>
+        </article>
+        <article class="city-panel city-updates-panel">
+            <div class="city-panel-heading city-panel-heading-compact"><div><span class="city-section-kicker">ОБРАЩЕНИЕ</span><h2>История обновлений</h2></div></div>
+            
+            <div class="city-empty-state city-empty-compact"><i class="la la-clock-o"></i><strong>Обновлений пока нет</strong><span>История появится после подключения данных.</span></div>
+        </article>
+    </div>
+    <aside class="city-detail-aside">
+        <article class="city-panel city-status-panel"><span class="city-section-kicker">ТЕКУЩИЙ СТАТУС</span><div class="city-status-large status-empty"><i class="la la-clock-o"></i>Не задан</div><p>Статус будет показан после подключения данных обращения.</p></article>
+        <article class="city-panel city-about-panel"><span class="city-section-kicker">ИНФОРМАЦИЯ</span><div class="city-about-row"><span>Категория</span><strong>Не указана</strong></div><div class="city-about-row"><span>Дата обращения</span><strong>Не указана</strong></div><div class="city-about-row"><span>Автор</span><strong>Не указан</strong></div><div class="city-detail-note"><i class="la la-info-circle"></i> Данные пока не подключены</div></article>
+        <a class="city-button city-button-primary city-full-button" href="{% url 'problem_report' %}"><i class="la la-plus"></i> Создать обращение</a>
+    </aside>
+</div>
+{% endblock %}

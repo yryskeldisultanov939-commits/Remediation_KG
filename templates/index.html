@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Обзор города{% endblock %}
+{% block content %}
+<section class="city-page-heading">
+    <div>
+        <div class="city-breadcrumb">Рабочее пространство <i class="la la-angle-right"></i> Обзор</div>
+        <h1>Обзор города</h1>
+        <p>Обращения жителей и состояние городской среды.</p>
+    </div>
+    <a class="city-button city-button-primary" href="{% url 'problem_report' %}"><i class="la la-plus"></i> Сообщить о проблеме</a>
+</section>
+
+
+<section class="city-metrics" aria-label="Показатели обращений">
+    <article class="city-metric-card"><div class="city-metric-top"><span>Всего обращений</span><span class="city-metric-icon icon-blue"><i class="la la-file-text"></i></span></div><strong>—</strong><div class="city-metric-note">Показатель будет подключён позже</div></article>
+    <article class="city-metric-card"><div class="city-metric-top"><span>В работе</span><span class="city-metric-icon icon-amber"><i class="la la-clock-o"></i></span></div><strong>—</strong><div class="city-metric-note">Показатель будет подключён позже</div></article>
+    <article class="city-metric-card"><div class="city-metric-top"><span>Решено</span><span class="city-metric-icon icon-green"><i class="la la-check-circle"></i></span></div><strong>—</strong><div class="city-metric-note">Показатель будет подключён позже</div></article>
+    <article class="city-metric-card"><div class="city-metric-top"><span>Новые обращения</span><span class="city-metric-icon icon-violet"><i class="la la-bell"></i></span></div><strong>—</strong><div class="city-metric-note">Показатель будет подключён позже</div></article>
+</section>
+
+<section class="city-overview-grid">
+    <article class="city-panel">
+        <div class="city-panel-heading"><div><span class="city-section-kicker">ГОРОДСКАЯ СРЕДА</span><h2>Ситуация в городе</h2><p>Здесь появится сводка обращений.</p></div><span class="city-soft-chip"><i class="la la-map-marker"></i> Город</span></div>
+        
+        <div class="city-empty-state"><i class="la la-map-marker"></i><strong>Данные пока не подключены</strong><span>Сводка появится после реализации загрузки обращений.</span></div>
+    </article>
+    <article class="city-panel">
+        <div class="city-panel-heading city-panel-heading-compact"><div><span class="city-section-kicker">ОБРАЩЕНИЯ</span><h2>Последние обращения</h2></div><a class="city-text-link" href="{% url 'problem_list' %}">Список обращений <i class="la la-arrow-right"></i></a></div>
+        
+        <div class="city-empty-state city-empty-compact"><i class="la la-file-text"></i><strong>Обращений пока нет</strong><span>Здесь будут отображаться новые сообщения жителей.</span></div>
+    </article>
+</section>
+
+<section class="city-callout">
+    <span class="city-callout-icon"><i class="la la-lightbulb-o"></i></span>
+    <div><strong>Заметили проблему в городе?</strong><p>Подготовьте обращение, чтобы описать её и указать место.</p></div>
+    <a class="city-button city-button-light" href="{% url 'problem_report' %}">Создать обращение <i class="la la-arrow-right"></i></a>
+</section>
+{% endblock %}

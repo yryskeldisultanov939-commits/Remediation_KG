@@ -1,0 +1,32 @@
+<aside class="city-sidebar" id="city-sidebar" aria-label="Основная навигация">
+    <a class="city-brand" href="{% url 'dashboard' %}">
+        <span class="city-brand-mark"><i class="la la-building" aria-hidden="true"></i></span>
+        <span class="city-brand-copy"><strong>Город рядом</strong><small>Городской сервис</small></span>
+    </a>
+
+    <div class="city-sidebar-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+    <nav class="city-nav">
+        <a class="city-nav-link {% if active_page == 'dashboard' %}is-active{% endif %}" href="{% url 'dashboard' %}" {% if active_page == 'dashboard' %}aria-current="page"{% endif %}>
+            <i class="la la-home" aria-hidden="true"></i><span>Обзор города</span>
+        </a>
+        <a class="city-nav-link {% if active_page == 'problems' %}is-active{% endif %}" href="{% url 'problem_list' %}" {% if active_page == 'problems' %}aria-current="page"{% endif %}>
+            <i class="la la-map-marker" aria-hidden="true"></i><span>Проблемы города</span>
+        </a>
+        <a class="city-nav-link {% if active_page == 'report' %}is-active{% endif %}" href="{% url 'problem_report' %}" {% if active_page == 'report' %}aria-current="page"{% endif %}>
+            <i class="la la-plus-circle" aria-hidden="true"></i><span>Новое обращение</span>
+        </a>
+        
+        <span class="city-nav-link is-disabled {% if active_page == 'problem_detail' %}is-active{% endif %}" {% if active_page == 'problem_detail' %}aria-current="page"{% endif %} aria-disabled="true">
+            <i class="la la-file-text" aria-hidden="true"></i><span>Детали обращения</span>
+        </span>
+    </nav>
+
+    <div class="city-sidebar-spacer"></div>
+    <div class="city-sidebar-help">
+        <span class="city-help-icon"><i class="la la-lightbulb-o" aria-hidden="true"></i></span>
+        <strong>Замечаете проблему?</strong>
+        <p>Расскажите о ней — вместе сделаем город лучше.</p>
+        <a href="{% url 'problem_report' %}">Сообщить <i class="la la-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="city-sidebar-foot">Городской сервис</div>
+</aside>
