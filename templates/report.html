@@ -2,32 +2,91 @@
 {% block title %}Новое обращение{% endblock %}
 {% block content %}
 <section class="city-page-heading">
-    <div><div class="city-breadcrumb">Рабочее пространство <i class="la la-angle-right"></i> Новое обращение</div><h1>Сообщить о проблеме</h1><p>Опишите проблему и укажите, где она находится.</p></div>
+  <div>
+    <div class="city-breadcrumb">
+      Рабочее пространство <i class="la la-angle-right"></i> Новое обращение
+    </div>
+    <h1>Сообщить о проблеме</h1>
+    <p>Опишите проблему и укажите, где она находится.</p>
+  </div>
 </section>
 
 <div class="city-report-layout">
-    <section class="city-panel city-report-panel">
-        <div class="city-panel-heading"><div><span class="city-section-kicker">НОВОЕ ОБРАЩЕНИЕ</span><h2>Описание проблемы</h2><p>Форма подготовлена для будущей реализации.</p></div></div>
-        
-        <form class="city-form">
-            <div class="city-form-row">
-                <label class="city-field"><span>Категория проблемы</span><select name="category" disabled><option value="">Выберите категорию</option><option>Дороги и тротуары</option><option>Уборка и мусор</option><option>Освещение</option><option>Общественные пространства</option><option>Другое</option></select><small>Выберите подходящую категорию.</small></label>
-                <label class="city-field"><span>Адрес или место</span><div class="city-input-icon"><i class="la la-map-marker"></i><input name="address" type="text" placeholder="Улица, номер дома или ориентир" disabled></div><small>Уточните место, где обнаружена проблема.</small></label>
-            </div>
-            <label class="city-field"><span>Краткое название</span><input name="title" type="text" placeholder="Кратко опишите проблему" disabled></label>
-            <label class="city-field"><span>Описание</span><textarea name="description" rows="5" placeholder="Добавьте подробности" disabled></textarea></label>
-            <div class="city-upload-field">
-                <span class="city-upload-label">Фотография <small>необязательно</small></span>
-                <label class="city-upload-box"><input type="file" accept="image/*" disabled><span class="city-upload-icon"><i class="la la-camera"></i></span><span><strong>Добавить фотографию</strong><small>Выбор и загрузка файла будут подключены позже.</small></span><span class="city-upload-button">Выбрать файл</span></label>
-            </div>
-            <div class="city-form-notice"><i class="la la-info-circle"></i><span>Отправка обращения пока не подключена.</span></div>
-            <div class="city-form-actions"><a class="city-button city-button-secondary" href="{% url 'problem_list' %}">Отмена</a><button class="city-button city-button-primary" type="button" disabled>Отправка будет подключена позже</button></div>
-        </form>
-    </section>
+  <section class="city-panel city-report-panel">
+    <div class="city-panel-heading">
+      <div>
+        <span class="city-section-kicker">НОВОЕ ОБРАЩЕНИЕ</span>
+        <h2>Описание проблемы</h2>
+        <p>Заполните форму, чтобы сообщить о проблеме.</p>
+      </div>
+    </div>
 
-    <aside class="city-report-aside">
-        <article class="city-panel city-how-panel"><span class="city-aside-icon"><i class="la la-lightbulb-o"></i></span><h3>Перед отправкой</h3><p class="city-aside-copy">Добавьте понятное описание и ориентир. Проверка и отправка обращения будут реализованы отдельно.</p></article>
-        <article class="city-report-tip"><i class="la la-map-marker"></i><div><strong>Укажите место</strong><p>Адрес или ориентир поможет определить расположение проблемы.</p></div></article>
-    </aside>
+    <form class="city-form" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="city-form-row">
+        <label class="city-field">
+          <span>Категория проблемы</span>
+          {{ form.category }}
+        </label>
+        <label class="city-field">
+          <span>Адрес или место</span>
+          {{ form.address }}
+        </label>
+      </div>
+      <label class="city-field">
+        <span>Краткое название</span>
+        {{ form.name }} {% for error in form.name.errors %}
+        <small>{{ error }}</small>
+        {% endfor %}
+      </label>
+      <label class="city-field">
+        <span>Описание</span>
+        {{ form.description }} {% for error in form.description.errors %}
+        <small>{{ error }}</small>
+        {% endfor %}
+      </label>
+      <div class="city-upload-field">
+        <span class="city-upload-label">
+        Фотография <small>необязательно</small>
+        </span>
+        {{ form.image }}
+      </div>
+      </div>
+      <div class="city-form-notice">
+        <i class="la la-info-circle"></i
+        ><span>Отправка обращения пока не подключена.</span>
+      </div>
+      <div class="city-form-actions">
+        <a
+          class="city-button city-button-secondary"
+          href="{% url 'problem_list' %}"
+        >
+          Отмена
+        </a>
+
+        <button class="city-button city-button-primary" type="submit">
+          Отправить обращение
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <aside class="city-report-aside">
+    <article class="city-panel city-how-panel">
+      <span class="city-aside-icon"><i class="la la-lightbulb-o"></i></span>
+      <h3>Перед отправкой</h3>
+      <p class="city-aside-copy">
+        Добавьте понятное описание и ориентир. Проверка и отправка обращения
+        будут реализованы отдельно.
+      </p>
+    </article>
+    <article class="city-report-tip">
+      <i class="la la-map-marker"></i>
+      <div>
+        <strong>Укажите место</strong>
+        <p>Адрес или ориентир поможет определить расположение проблемы.</p>
+      </div>
+    </article>
+  </aside>
 </div>
 {% endblock %}

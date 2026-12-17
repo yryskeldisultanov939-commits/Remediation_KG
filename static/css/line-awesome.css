@@ -1,3 +1,91 @@
-@font-face{font-family:LineAwesome;src:url("../fonts/line-awesome.woff2") format("woff2"),url("../fonts/line-awesome.woff") format("woff");font-weight:400;font-style:normal;font-display:block}
-.la{display:inline-block;font:normal normal normal 1em/1 LineAwesome;text-rendering:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-.la-angle-left:before{content:"\f111"}.la-angle-right:before{content:"\f112"}.la-arrow-right:before{content:"\f121"}.la-bars:before{content:"\f131"}.la-bell:before{content:"\f140"}.la-building:before{content:"\f154"}.la-camera:before{content:"\f162"}.la-check-circle:before{content:"\f17c"}.la-clock-o:before{content:"\f18f"}.la-file-text:before{content:"\f1ec"}.la-home:before{content:"\f237"}.la-info-circle:before{content:"\f24b"}.la-lightbulb-o:before{content:"\f266"}.la-map-marker:before{content:"\f27d"}.la-plus:before{content:"\f2c2"}.la-plus-circle:before{content:"\f2c3"}.la-road:before{content:"\f2de"}.la-search:before{content:"\f2eb"}.la-trash:before{content:"\f34c"}
+@font-face {
+    font-family: LineAwesome;
+    src: url("../fonts/line-awesome.woff2") format("woff2"), url("../fonts/line-awesome.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: block
+}
+
+.la {
+    display: inline-block;
+    font: normal normal normal 1em/1 LineAwesome;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale
+}
+
+.la-angle-left:before {
+    content: "\f111"
+}
+
+.la-angle-right:before {
+    content: "\f112"
+}
+
+.la-arrow-right:before {
+    content: "\f121"
+}
+
+.la-bars:before {
+    content: "\f131"
+}
+
+.la-bell:before {
+    content: "\f140"
+}
+
+.la-building:before {
+    content: "\f154"
+}
+
+.la-camera:before {
+    content: "\f162"
+}
+
+.la-check-circle:before {
+    content: "\f17c"
+}
+
+.la-clock-o:before {
+    content: "\f18f"
+}
+
+.la-file-text:before {
+    content: "\f1ec"
+}
+
+.la-home:before {
+    content: "\f237"
+}
+
+.la-info-circle:before {
+    content: "\f24b"
+}
+
+.la-lightbulb-o:before {
+    content: "\f266"
+}
+
+.la-map-marker:before {
+    content: "\f27d"
+}
+
+.la-plus:before {
+    content: "\f2c2"
+}
+
+.la-plus-circle:before {
+    content: "\f2c3"
+}
+
+.la-road:before {
+    content: "\f2de"
+}
+
+.la-search:before {
+    content: "\f2eb"
+}
+
+.la-trash:before {
+    content: "\f34c"
+}
